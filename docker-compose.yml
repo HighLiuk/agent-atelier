@@ -1,0 +1,16 @@
+name: agent-atelier
+
+services:
+  pocketbase:
+    build:
+      context: ./pocketbase
+    image: agent-atelier-pocketbase
+    restart: unless-stopped
+    environment:
+      POCKETBASE_SUPERUSER_EMAIL: ${POCKETBASE_SUPERUSER_EMAIL:?set it in .env}
+      POCKETBASE_SUPERUSER_PASSWORD: ${POCKETBASE_SUPERUSER_PASSWORD:?set it in .env}
+    ports:
+      - "${POCKETBASE_PORT:-8090}:8090"
+    volumes:
+      - ./volumes/pocketbase:/pb/pb_data
+      - ./pocketbase/pb_migrations:/pb/pb_migrations

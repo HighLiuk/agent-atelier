@@ -1,6 +1,9 @@
 docs/plans/
 pb_data/
+volumes/
 .env
 .env.*
 !.env.example
 .DS_Store
+.playwright-cli/
+CLAUDE.local.md
