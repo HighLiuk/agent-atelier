@@ -20,15 +20,29 @@ migrate((app) => {
         "type": "text"
       },
       {
+        "cascadeDelete": true,
+        "collectionId": "pbc_2873630990",
+        "help": "",
+        "hidden": false,
+        "id": "relation4102257691",
+        "maxSelect": 0,
+        "minSelect": 0,
+        "name": "org_id",
+        "presentable": false,
+        "required": true,
+        "system": false,
+        "type": "relation"
+      },
+      {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
-        "id": "text1579384326",
+        "id": "text3578368839",
         "max": 0,
         "min": 0,
-        "name": "name",
+        "name": "display_name",
         "pattern": "",
-        "presentable": false,
+        "presentable": true,
         "primaryKey": false,
         "required": true,
         "system": false,
@@ -38,27 +52,16 @@ migrate((app) => {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
-        "id": "text2560465762",
+        "id": "text1472182641",
         "max": 0,
         "min": 0,
-        "name": "slug",
+        "name": "key_hash",
         "pattern": "",
         "presentable": false,
         "primaryKey": false,
         "required": true,
         "system": false,
         "type": "text"
-      },
-      {
-        "help": "",
-        "hidden": false,
-        "id": "json3846545605",
-        "maxSize": 0,
-        "name": "settings",
-        "presentable": false,
-        "required": false,
-        "system": false,
-        "type": "json"
       },
       {
         "hidden": false,
@@ -81,12 +84,12 @@ migrate((app) => {
         "type": "autodate"
       }
     ],
-    "id": "pbc_2873630990",
+    "id": "pbc_3577178630",
     "indexes": [
-      "CREATE UNIQUE INDEX `idx_organizations_slug` ON `organizations` (`slug`)"
+      "CREATE UNIQUE INDEX `idx_api_keys_key_hash` ON `api_keys` (`key_hash`)"
     ],
     "listRule": null,
-    "name": "organizations",
+    "name": "api_keys",
     "system": false,
     "type": "base",
     "updateRule": null,
@@ -95,7 +98,7 @@ migrate((app) => {
 
   return app.save(collection);
 }, (app) => {
-  const collection = app.findCollectionByNameOrId("pbc_2873630990");
+  const collection = app.findCollectionByNameOrId("pbc_3577178630");
 
   return app.delete(collection);
 })

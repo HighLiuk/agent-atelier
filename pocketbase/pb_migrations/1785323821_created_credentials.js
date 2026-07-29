@@ -20,29 +20,14 @@ migrate((app) => {
         "type": "text"
       },
       {
-        "autogeneratePattern": "",
-        "help": "",
-        "hidden": false,
-        "id": "text1579384326",
-        "max": 0,
-        "min": 0,
-        "name": "name",
-        "pattern": "",
-        "presentable": false,
-        "primaryKey": false,
-        "required": true,
-        "system": false,
-        "type": "text"
-      },
-      {
-        "cascadeDelete": false,
+        "cascadeDelete": true,
         "collectionId": "pbc_2873630990",
         "help": "",
         "hidden": false,
-        "id": "relation1914026624",
+        "id": "relation4102257691",
         "maxSelect": 0,
         "minSelect": 0,
-        "name": "org",
+        "name": "org_id",
         "presentable": false,
         "required": true,
         "system": false,
@@ -52,10 +37,25 @@ migrate((app) => {
         "autogeneratePattern": "",
         "help": "",
         "hidden": false,
-        "id": "text1472182641",
+        "id": "text3578368839",
         "max": 0,
         "min": 0,
-        "name": "key_hash",
+        "name": "display_name",
+        "pattern": "",
+        "presentable": true,
+        "primaryKey": false,
+        "required": true,
+        "system": false,
+        "type": "text"
+      },
+      {
+        "autogeneratePattern": "",
+        "help": "",
+        "hidden": false,
+        "id": "text2363381545",
+        "max": 0,
+        "min": 0,
+        "name": "type",
         "pattern": "",
         "presentable": false,
         "primaryKey": false,
@@ -66,65 +66,17 @@ migrate((app) => {
       {
         "autogeneratePattern": "",
         "help": "",
-        "hidden": false,
-        "id": "text2559076306",
+        "hidden": true,
+        "id": "text3637968965",
         "max": 0,
         "min": 0,
-        "name": "key_prefix",
+        "name": "data_encrypted",
         "pattern": "",
         "presentable": false,
         "primaryKey": false,
         "required": true,
         "system": false,
         "type": "text"
-      },
-      {
-        "cascadeDelete": false,
-        "collectionId": "_pb_users_auth_",
-        "help": "",
-        "hidden": false,
-        "id": "relation3725765462",
-        "maxSelect": 0,
-        "minSelect": 0,
-        "name": "created_by",
-        "presentable": false,
-        "required": false,
-        "system": false,
-        "type": "relation"
-      },
-      {
-        "help": "",
-        "hidden": false,
-        "id": "date1644068338",
-        "max": "",
-        "min": "",
-        "name": "last_used_at",
-        "presentable": false,
-        "required": false,
-        "system": false,
-        "type": "date"
-      },
-      {
-        "help": "",
-        "hidden": false,
-        "id": "date261981154",
-        "max": "",
-        "min": "",
-        "name": "expires_at",
-        "presentable": false,
-        "required": false,
-        "system": false,
-        "type": "date"
-      },
-      {
-        "help": "",
-        "hidden": false,
-        "id": "bool3181538509",
-        "name": "revoked",
-        "presentable": false,
-        "required": false,
-        "system": false,
-        "type": "bool"
       },
       {
         "hidden": false,
@@ -147,13 +99,10 @@ migrate((app) => {
         "type": "autodate"
       }
     ],
-    "id": "pbc_3577178630",
-    "indexes": [
-      "CREATE UNIQUE INDEX `idx_api_keys_key_hash` ON `api_keys` (`key_hash`)",
-      "CREATE INDEX `idx_api_keys_key_prefix` ON `api_keys` (`key_prefix`)"
-    ],
+    "id": "pbc_183765882",
+    "indexes": [],
     "listRule": null,
-    "name": "api_keys",
+    "name": "credentials",
     "system": false,
     "type": "base",
     "updateRule": null,
@@ -162,7 +111,7 @@ migrate((app) => {
 
   return app.save(collection);
 }, (app) => {
-  const collection = app.findCollectionByNameOrId("pbc_3577178630");
+  const collection = app.findCollectionByNameOrId("pbc_183765882");
 
   return app.delete(collection);
 })
